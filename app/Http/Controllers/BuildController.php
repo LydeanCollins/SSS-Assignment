@@ -12,7 +12,7 @@ class BuildController extends Controller
     //
     function ShowBuilds() {
         $builds = Build::all();
-        return view('builds.show', compact('builds'));
+        return view('builds.index', compact('builds'));
     }
 
     function ShowBuildsById($id) {
