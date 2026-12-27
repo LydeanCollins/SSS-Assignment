@@ -3,13 +3,14 @@
 @section('content')
 
  <main class="container py-4">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="h4 mb-0">Saved Builds</h2>
-            <a href="#" class="btn btn-dark">Create Build</a>
-        </div>
+            <div class="row">  
 
         @foreach($builds as $build)
+
+   
             <div class="col-md-6 col-lg-4 mb-4">
+
+            
                 <article class="card build-card h-100">
                     <div class="card-header">
                         <span class="badge badge-light">{{ $build->category }}</span>
@@ -21,28 +22,21 @@
                             <p class="card-text text-muted">
                                 {{ $build->description }}
                             </p>
-
                             <dl class="component-list mb-0">
-                                <dt>Processor</dt>
-                                <dd>{{ $build->processor }}</dd>
-
-                                <dt>Graphics Card</dt>
-                                <dd>{{ $build->graphics_card }}</dd>
-
-                                <dt>Memory</dt>
-                                <dd>{{ $build->memory }}</dd>
-
-                                <dt>Storage</dt>
-                                <dd>{{ $build->storage }}</dd>
+                                @foreach ($build->components as $component)
+                                    <dt>{{ $component->componentCategory->name }}</dt>
+                                    <dd>{{ $component->name}}</dd>
+                                    <dd>{{ $component->graphics_card }}</dd>
+                                    <dd>{{ $component->memory }}</dd>
+                                    <dd>{{ $component->storage }}</dd>
+                                @endforeach
                             </dl>
                         </div>
-
-                    </div>
 
                     <div class="card-footer d-flex justify-content-between">
                         <button
                             type="button"
-                            class="btn btn-outline-dark btn-sm"
+                            class="btn btn-success flex-fill mr-2"
                             aria-label="Edit Midnight Gaming PC"
                         >
                             Edit
@@ -50,7 +44,7 @@
 
                         <button
                             type="button"
-                            class="btn btn-outline-danger btn-sm"
+                            class="btn btn-danger flex-fill ml-2"
                             aria-label="Delete Midnight Gaming PC"
                         >
                             Delete
@@ -58,9 +52,17 @@
                     </div>
                 </article>
             </div>
+
         @endforeach
 
+        <div class="col-md-6 col-lg-4 mb-4">
+            <a href="#" class="create-card h-100 d-flex flex-column align-items-center justify-content-center text-center">
+            <span class="display-4" aria-hidden="true">+</span>
+            <span class="h5 mt-2">Create Build</span>
+            </a>
         </div>
-    </main>
+
+    </div>
+</main>
 
 @endsection
