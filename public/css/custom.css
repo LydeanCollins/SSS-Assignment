@@ -1,0 +1,60 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f1f3f5;
+    color: #252a30;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar {
+    border-bottom: 3px solid #879bb0;
+}
+
+.page-header {
+    background-color: #343c46;
+    color: #ffffff;
+}
+
+.page-header p {
+    color: #d3dae2;
+}
+
+.build-card {
+    border: 1px solid #dce1e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.build-card .card-header {
+    background-color: #343c46;
+    border-bottom: none;
+}
+
+.build-card .card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e2e6ea;
+}
+
+.component-list dt {
+    font-size: 0.8rem;
+    color: #59636e;
+}
+
+.component-list dd {
+    margin-bottom: 14px;
+}
+
+.component-list dd:last-child {
+    margin-bottom: 0;
+}
+
+.btn:focus,
+.navbar-brand:focus {
+    outline: 3px solid #6685a3;
+    outline-offset: 3px;
+}
