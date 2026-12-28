@@ -1,6 +1,6 @@
 <div class="form-group">
     <label for="build-name">Build Name</label>
-    <input type="text" class="form-control" id="build-name" name="build_name" value="{{ $build->name }}" required>
+    <input type="text" class="form-control" id="build-name" name="name" value="{{ $build->name }}" required>
 </div>
 
 <div class="form-group">
@@ -8,7 +8,7 @@
         Build Description
         <span class="text-muted">(optional)</span>
     </label>
-    <textarea class="form-control" id="build-description" name="build_description" rows="3">{{ old('description', $build->description) }}
+    <textarea class="form-control" id="build-description" name="description" rows="3">{{ old('description', $build->description) }}
     </textarea>
 </div>
 
@@ -19,14 +19,14 @@
             <div class="input-group-prepend">
                 <span class="input-group-text">€</span>
             </div>
-            <input type="number" class="form-control" id="build-budget" name="build_budget" min="0" step="0.01"
+            <input type="number" class="form-control" id="budget" name="budget" min="0" step="0.01"
                 value="{{ $build->budget }}">
         </div>
     </div>
 
     <div class="form-group col-md-6">
         <label for="build-status">Build Status</label>
-        <select class="form-control" id="build-status" name="build_status" value="{{ $build->status }}">
+        <select class="form-control" id="build-status" name="status" value="{{ $build->status }}">
             <option value="planning" @selected(old('status', $build->status) === 'planning')>
                 Planning
             </option>
