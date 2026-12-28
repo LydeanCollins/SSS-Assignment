@@ -11,6 +11,8 @@ class Build extends Model
     protected $fillable = [
         'name',
         'description',
+        'budget',
+        'status',
     ];
 
     public function components(): HasMany
