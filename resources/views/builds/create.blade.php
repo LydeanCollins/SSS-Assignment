@@ -7,7 +7,9 @@
             <div class="col-md-8 col-lg-6 ">
                 <section class="card build-card h-100">
 
-                    <form action="#" method="post">
+                    <form action="{{ route('builds.store') }}" method="post">
+                        @csrf
+
                         <div class="card-header">
                             <span class="badge badge-light">Create Build</span>
                         </div>
