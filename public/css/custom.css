@@ -6,6 +6,15 @@ body {
     color: #252a30;
 }
 
+.site-footer {
+    margin-top: auto;
+}
+
+.navbar,
+.site-footer {
+    flex-shrink: 0;
+}
+
 main {
     flex: 1;
 }
@@ -79,4 +88,169 @@ main {
 .create-card:focus-visible {
     outline: 3px solid #6554c0;
     outline-offset: 4px;
+}
+
+.build-form-card {
+    border: 1px solid #dce1e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.build-form-card .card-header {
+    padding: 20px 24px;
+    background-color: #343c46;
+    color: #ffffff;
+    border-bottom: none;
+}
+
+.build-form-card .card-body {
+    padding: 24px;
+    background-color: #ffffff;
+}
+
+.build-form-card label {
+    font-weight: 600;
+}
+
+.build-form-card .form-control {
+    border-color: #cbd2d9;
+    border-radius: 6px;
+}
+
+.build-form-card .form-control:focus {
+    border-color: #6685a3;
+    box-shadow: 0 0 0 3px rgba(102, 133, 163, 0.18);
+}
+
+.build-form-card textarea {
+    resize: vertical;
+}
+
+.build-form-actions {
+    padding-top: 20px;
+    border-top: 1px solid #e2e6ea;
+}
+
+.build-form-actions .btn {
+    border-radius: 6px;
+}
+
+.build-card .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #dce1e6;
+    border-radius: 6px;
+}
+
+.build-card .form-control:focus {
+    background-color: #ffffff;
+    border-color: #6685a3;
+    box-shadow: 0 0 0 3px rgba(102, 133, 163, 0.15);
+}
+
+.build-card textarea {
+    resize: vertical;
+}
+
+.edit-build-card {
+    background-color: #ffffff;
+    border: 1px solid #dce1e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.edit-build-card .card-header {
+    background-color: #343c46;
+    border-bottom: none;
+}
+
+.edit-build-card .card-body {
+    padding: 24px;
+}
+
+.edit-build-card .card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e2e6ea;
+}
+
+.edit-build-card label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.edit-build-card label .text-muted {
+    font-weight: 400;
+}
+
+.edit-build-card .form-control {
+    background-color: #f8f9fa;
+    border-color: #dce1e6;
+    border-radius: 6px;
+}
+
+.edit-build-card .form-control:focus {
+    background-color: #ffffff;
+    border-color: #6685a3;
+    box-shadow: 0 0 0 3px rgba(102, 133, 163, 0.15);
+}
+
+.edit-build-card .input-group-text {
+    background-color: #e9edf1;
+    border-color: #dce1e6;
+}
+
+.edit-build-card textarea {
+    resize: vertical;
+}
+
+.edit-section {
+    padding-top: 20px;
+    border-top: 1px solid #e2e6ea;
+}
+
+.category-controls {
+    display: flex;
+    align-items: center;
+}
+
+.category-controls .form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.category-button {
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.component-summary {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.component-summary .list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fa;
+    border-color: #e2e6ea;
+}
+
+.component-price {
+    margin-left: 16px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .category-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-button {
+        margin-top: 10px;
+        margin-left: 0;
+    }
 }

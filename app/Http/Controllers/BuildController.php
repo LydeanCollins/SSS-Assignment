@@ -27,7 +27,8 @@ class BuildController extends Controller
 
     function EditBuild($id) {
         $build = Build::find($id);
-        return view('builds.edit', compact('build'));
+        $componentCategories = ComponentCategory::all();
+        return view('builds.edit', compact('build', 'componentCategories'));
     }
 
     function UpdateBuild(Request $request, $id) {
