@@ -26,9 +26,6 @@
                                 @foreach ($build->components as $component)
                                     <dt>{{ $component->componentCategory->name }} </dt>
                                     <dd>{{ $component->name}}</dd>
-                                    <dd>{{ $component->graphics_card}}</dd>
-                                    <dd>{{ $component->memory}}</dd>
-                                    <dd>{{ $component->storage}}</dd>
                                 @endforeach
                             </dl>
                             <div class="d-flex justify-content-between flex-wrap mt-3">
@@ -44,9 +41,14 @@
                                 Edit
                             </a>
 
-                            <button type="button" class="btn btn-danger flex-fill ml-2" aria-label="Delete Midnight Gaming PC">
-                                Delete
-                            </button>
+                            <form action="{{ route('builds.delete', $build->id) }}" method="POST" class="flex-fill ml-2">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger  w-100" aria-label="Delete Midnight Gaming PC">
+                                    Delete
+                                </button>
+                            </form>
+
                         </div>
                     </article>
                 </div>
