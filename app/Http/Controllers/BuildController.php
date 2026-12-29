@@ -34,13 +34,13 @@ class BuildController extends Controller
     function UpdateBuild(Request $request, $id) {
         $build = Build::find($id);
         $build->update($request->all());
-        return redirect()->route('builds.show', $build->id);
+        return redirect()->route('builds.index');
     }
 
     function DeleteBuild($id) {
         $build = Build::find($id);
         $build->delete();
-        return redirect()->route('builds.show');
+        return redirect()->route('builds.index');
     }
 
     function StoreBuild(Request $request) {

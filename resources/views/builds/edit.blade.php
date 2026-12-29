@@ -10,10 +10,12 @@
                         <span class="badge badge-light">Edit Build</span>
                     </div>
 
-                    <div class="card-body">
-                        @include('builds._form')
+                    <form action="{{ route('builds.update', $build->id) }}" method="post">
+                        @csrf
+                        @method('PUT')
 
-                        <form action="#" method="get">
+                        <div class="card-body">
+                            @include('builds._form')
 
                             <div class="edit-section mt-3">
                                 <h2 class="h6 mb-3">Add a Component</h2>
@@ -87,22 +89,20 @@
                                     </strong>
                                 </div>
                             </div>
-                    </div>
-                    <div class="card-footer d-flex justify-content-between">
-                        <button type="submit" class="btn btn-success flex-fill mr-2">
-                            Save Changes
-                        </button>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <button type="submit" class="btn btn-success flex-fill mr-2">
+                                Save Changes
+                            </button>
 
-                        <a href="{{ route('builds.index') }}" class="btn btn-danger flex-fill ml-2">
-                            Cancel
-                        </a>
-                    </div>
+                            <a href="{{ route('builds.index') }}" class="btn btn-danger flex-fill ml-2">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </section>
             </div>
-
-
-            </form>
-            </section>
-        </div>
         </div>
     </main>
 
