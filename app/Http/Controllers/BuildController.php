@@ -15,11 +15,6 @@ class BuildController extends Controller
         return view('builds.index', compact('builds'));
     }
 
-    function ShowBuildsById($id) {
-        $builds = Build::find($id);
-        return view('builds.find', compact('builds'));
-    }
-
     function CreateBuild() {
         $build = new Build();
         return view('builds.create', compact('build'));
