@@ -31,9 +31,10 @@
                 </section>
             </div>
 
+
             <div class="col-lg-6 mb-4">
                 <section class="card build-card edit-build-card">
-                    <form action="{{ route('components.store', $build->id) }}" method="post">
+                    <form action="{{ route('components.store', $build->id) }}" method="post" id="Add_Components_Form">
                         @csrf
 
                         <div class="card-header">
@@ -86,43 +87,41 @@
                                         </div>
                                     </div>
                                 </div>
-
-
                             </div>
-
-                            <div class="edit-section mt-4">
-                                <h2 class="h6 mb-3">Current Components</h2>
-
-                                <ul class="list-group component-summary">
-                                    @foreach ($build->components as $component)
-                                        <li class="list-group-item">
-                                            <div>
-                                                <small class="text-muted">{{ $component->componentCategory->name }}</small>
-                                                <p class="mb-0">{{ $component->name }}</p>
-                                            </div>
-                                            <span class="component-price">€{{ number_format($component->price, 2) }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-
-                                <div class="d-flex justify-content-between mt-3">
-                                    <span class="text-muted">Total Component Cost</span>
-                                    <strong>
-                                        {{ number_format($build->components->sum('price'), 2) }}
-                                    </strong>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-footer d-flex justify-content-between">
-                            <button type="submit" class="btn btn-success flex-fill mr-2">
-                                Save Changes
-                            </button>
-
-                            <a href="{{ route('builds.index') }}" class="btn btn-danger flex-fill ml-2">
-                                Cancel
-                            </a>
                         </div>
                     </form>
+
+                    <div class="card-body edit-section">
+                        <h2 class="h6 mb-3">Current Components</h2>
+
+                        <ul class="list-group component-summary">
+                            @foreach ($build->components as $component)
+                                <form action="{{ route('components.delete', $component->id) }}" method="post">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <li class="list-group-item">
+                                        <div>
+                                            <small class="text-muted">{{ $component->componentCategory->name }}</small>
+                                            <p class="mb-0">{{ $component->name }}</p>
+                                        </div>
+                                        <span class="component-price">€{{ number_format($component->price, 2) }}
+                                            <button type="submit" class="btn btn-outline-danger btn-sm delete-component">
+                                                ×
+                                            </button>
+                                        </span>
+                                    </li>
+                                </form>
+                            @endforeach
+                        </ul>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <span class="text-muted">Total Component Cost</span>
+                            <strong>
+                                {{ number_format($build->components->sum('price'), 2) }}
+                            </strong>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>
