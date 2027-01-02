@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BuildController;
+use App\Http\Controllers\ComponentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +21,6 @@ Route::post('/builds', [BuildController::class, 'StoreBuild']) ->name('builds.st
 Route::get('/builds/{id}/edit', [BuildController::class, 'EditBuild'])->name('builds.edit');
 Route::put('/builds/{id}', [BuildController::class, 'UpdateBuild'])->name('builds.update');
 Route::delete('/builds/{id}', [BuildController::class, 'DeleteBuild'])->name('builds.delete'); 
+
+
+Route::post('/builds/{buildId}/components', [ComponentController::class, 'StoreComponent'])->name('components.store');
