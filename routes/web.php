@@ -24,3 +24,4 @@ Route::delete('/builds/{id}', [BuildController::class, 'DeleteBuild'])->name('bu
 
 
 Route::post('/builds/{buildId}/components', [ComponentController::class, 'StoreComponent'])->name('components.store');
+Route::delete('/builds/components/{componentId}', [ComponentController::class, 'DeleteComponent'])->name('components.delete');

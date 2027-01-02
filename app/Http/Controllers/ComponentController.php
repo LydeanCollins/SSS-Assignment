@@ -11,11 +11,6 @@ use App\Models\ComponentCategory;
 
 class ComponentController extends Controller
 {
-    function AddComponent(){
-        $component = new Component();
-        $componentCategories = ComponentCategory::all();
-        return view('Build.edit', compact('component', 'componentCategories'));
-    }
     function StoreComponent($id){
         $build = Build::find($id);
 
@@ -25,13 +20,12 @@ class ComponentController extends Controller
             'component_category_id' => request('component_category_id'),
         ];
         $build->components()->create($data);
-        return redirect()->route('builds.edit', $build->id)->with('success','');
+        return redirect()->route('builds.edit', $build->id)->with('success','Component added successfully.');
     }
-    function DeleteComponent($id){
-        $build = Build::find($id);
-
-        $component = Component::find($id);
+    function DeleteComponent($componentId){
+        $component = Component::find($componentId);
+        $build = $component->build;
         $component->delete();
-        return redirect()->route('builds.index', $build->id)->with('success','');    
+        return redirect()->route('builds.edit', $build->id)->with('success','Component deleted successfully.');    
     }
 }
